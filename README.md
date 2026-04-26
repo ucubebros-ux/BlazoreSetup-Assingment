@@ -1,6 +1,7 @@
 # EventEase - Event Management Application
 
 ## Overview
+
 EventEase is a comprehensive web application built with Blazor WebAssembly for managing corporate and social events. The application enables users to browse events, register for events, manage their registrations, and track event attendance.
 
 ## Project Structure
@@ -38,6 +39,7 @@ EventEase/
 ## Features
 
 ### 1. Event Card Component (Activity 1)
+
 - **Two-way Data Binding**: Dynamic display of event details (name, date, location)
 - **Mock Data**: Pre-populated with sample events
 - **Edit Mode**: Administrators can edit event details
@@ -45,6 +47,7 @@ EventEase/
 - **Accessibility**: Proper semantic HTML and ARIA labels
 
 **Key Implementation Details:**
+
 ```csharp
 // EventCard.razor uses @bind for two-way binding
 <InputText @bind-Value="EditEvent.EventName" />
@@ -53,12 +56,14 @@ if (EditEvent.IsValid()) { /* save */ }
 ```
 
 ### 2. Routing Functionality (Activity 1 & 2)
+
 - **Seamless Navigation**: Links between event list, details, and registration pages
 - **Route Parameters**: Event details page uses route parameters (`/event-details/{eventId:int}`)
 - **Error Handling**: 404 error handling for non-existent pages
 - **Navigation Manager**: Uses `NavigationManager` for programmatic navigation
 
 **Routing Structure:**
+
 - `/` - Home (event list)
 - `/login` - User login/registration
 - `/registration` - Event registration
@@ -67,12 +72,14 @@ if (EditEvent.IsValid()) { /* save */ }
 - `/attendance` - Attendance tracker
 
 ### 3. Input Validation (Activity 2)
+
 - **Event Validation**: `Event.IsValid()` method validates all required fields
 - **Registration Form**: Uses `DataAnnotationsValidator` for email, phone, and text validation
 - **User Input Validation**: Checks for empty strings, invalid emails, and phone formats
 - **Error Messages**: Displays user-friendly validation error messages
 
 **Validation Features:**
+
 - Email format validation
 - Phone number validation (minimum 10 characters)
 - Name length validation (3-100 characters)
@@ -80,6 +87,7 @@ if (EditEvent.IsValid()) { /* save */ }
 - Available seats checking
 
 ### 4. Performance Optimization (Activity 2)
+
 - **Efficient Querying**: LINQ queries optimized for data retrieval
 - **Lazy Loading**: Components load data on demand
 - **Caching**: `EventService` maintains in-memory cache of events
@@ -87,18 +95,21 @@ if (EditEvent.IsValid()) { /* save */ }
 - **Pagination Ready**: Structure supports easy pagination implementation
 
 ### 5. Registration Form with Validation (Activity 3)
+
 - **Data Annotations**: Full validation using `System.ComponentModel.DataAnnotations`
 - **EditForm Component**: Uses Blazor's `EditForm` with validation
 - **Real-time Feedback**: Validation messages appear as user types
 - **Success Confirmation**: User receives success message after registration
 
 **Form Fields:**
+
 - Full Name (3-100 characters)
 - Email (must be valid format)
 - Phone Number (10+ digits)
 - Event Selection (required)
 
 ### 6. User Session State Management (Activity 3)
+
 - **SessionStateService**: Centralized state management for user sessions
 - **Session Tracking**: Maintains user login state across pages
 - **Event Registration Tracking**: Records which events user is registered for
@@ -106,12 +117,14 @@ if (EditEvent.IsValid()) { /* save */ }
 - **State Persistence**: Session data remains until logout
 
 **Session Features:**
+
 - User ID generation
 - Login/Logout functionality
 - Event registration tracking
 - Session validation checks
 
 ### 7. Attendance Tracker (Activity 3)
+
 - **Event Selection**: Dropdown to select events
 - **Attendance List**: Displays all registrations with attendance status
 - **Toggle Attendance**: Mark attendees as attended or no-show
@@ -119,6 +132,7 @@ if (EditEvent.IsValid()) { /* save */ }
 - **Visual Indicators**: Color-coded attendance status (green for attended, red for no-show)
 
 **Attendance Features:**
+
 - Attendance percentage calculation
 - Registration date display
 - Attendee contact information display
@@ -127,7 +141,9 @@ if (EditEvent.IsValid()) { /* save */ }
 ## Development Process with Microsoft Copilot
 
 ### Activity 1: Component Generation
+
 **How Copilot Assisted:**
+
 1. **Code Scaffolding**: Copilot generated the initial EventCard.razor component structure
 2. **Two-way Binding**: Suggested correct `@bind` syntax for data binding
 3. **Razor Syntax**: Provided guidance on Razor directives and component parameters
@@ -135,12 +151,15 @@ if (EditEvent.IsValid()) { /* save */ }
 5. **Best Practices**: Recommended component composition patterns
 
 **Copilot Prompts Used:**
+
 - "Create a Blazor component for displaying event cards with two-way data binding"
 - "How to implement routing in Blazor WebAssembly"
 - "Generate a data model for events with validation"
 
 ### Activity 2: Debugging & Optimization
+
 **How Copilot Assisted:**
+
 1. **Validation Logic**: Identified missing validation and suggested implementations
 2. **Error Handling**: Recommended try-catch blocks for routing errors
 3. **Performance Tips**: Suggested LINQ optimization techniques
@@ -148,6 +167,7 @@ if (EditEvent.IsValid()) { /* save */ }
 5. **Testing Guidance**: Provided test scenarios for edge cases
 
 **Issues Fixed:**
+
 - Added null checking in event retrieval
 - Implemented validation before data binding
 - Added error pages for invalid routes
@@ -155,13 +175,16 @@ if (EditEvent.IsValid()) { /* save */ }
 - Added available seats checking before registration
 
 **Optimization Techniques:**
+
 - In-memory caching of events data
 - Efficient LINQ queries
 - Component-level memoization with parameters
 - CSS Grid for responsive layouts
 
 ### Activity 3: Advanced Features
+
 **How Copilot Assisted:**
+
 1. **State Management**: Provided `SessionStateService` pattern for centralized state
 2. **Form Validation**: Suggested `DataAnnotationsValidator` and validation attributes
 3. **Attendance Tracker**: Helped design the attendance UI and logic
@@ -169,6 +192,7 @@ if (EditEvent.IsValid()) { /* save */ }
 5. **Best Practices**: Recommended async/await patterns for operations
 
 **Copilot Contributions:**
+
 - Generated `SessionStateService` with proper state change notifications
 - Created `RegistrationForm.razor` with complete validation
 - Designed `AttendanceTracker.razor` UI and statistics
@@ -200,6 +224,7 @@ if (EditEvent.IsValid()) { /* save */ }
 ## Testing Recommendations
 
 ### Manual Testing Checklist:
+
 - [ ] Event list displays correctly with mock data
 - [ ] Two-way binding updates data in real-time
 - [ ] Event card edit mode works properly
@@ -213,6 +238,7 @@ if (EditEvent.IsValid()) { /* save */ }
 - [ ] Performance is smooth with multiple events
 
 ### Edge Cases Tested:
+
 - ✓ Empty data fields
 - ✓ Invalid email formats
 - ✓ Negative available seats
@@ -225,11 +251,13 @@ if (EditEvent.IsValid()) { /* save */ }
 ## Running the Application
 
 ### Prerequisites:
+
 - .NET 8.0 SDK or later
 - Visual Studio 2022 or VS Code with C# extension
 - Git (for version control)
 
 ### Local Development:
+
 ```bash
 # Navigate to project directory
 cd EventEase
@@ -244,6 +272,7 @@ dotnet run
 ```
 
 ### Build for Production:
+
 ```bash
 # Publish release build
 dotnet publish -c Release

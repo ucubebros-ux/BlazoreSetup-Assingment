@@ -3,6 +3,7 @@
 This guide will help you create a public GitHub repository for the EventEase Blazor application and push your code.
 
 ## Prerequisites
+
 - GitHub account (create at https://github.com if needed)
 - Git installed on your computer
 - The project is already initialized locally with git
@@ -22,7 +23,7 @@ This guide will help you create a public GitHub repository for the EventEase Bla
    - **Repository name**: `EventEase` (or `EventEase-App`)
    - **Description**: Enter: `A comprehensive event management application built with Blazor WebAssembly and Microsoft Copilot`
    - **Visibility**: Select **Public** (so others can access and review your code)
-   - **Initialize repository**: 
+   - **Initialize repository**:
      - ✓ Check "Add a README file" (optional, we already have one)
      - ✓ Check "Add .gitignore" (we already have one)
      - ✓ Choose "License" if desired (MIT is recommended for educational projects)
@@ -36,32 +37,37 @@ After creating the repository, GitHub will provide you with commands. Follow the
 
 1. **Open PowerShell/Command Prompt**
    - Navigate to your project directory:
+
    ```powershell
    cd "C:\Users\User\Desktop\BlazorSetup Project"
    ```
 
 2. **Add Remote Repository**
    - Replace `YOUR_USERNAME` with your GitHub username:
+
    ```powershell
    git remote add origin https://github.com/YOUR_USERNAME/EventEase.git
    ```
-   
+
    - Verify the remote was added:
+
    ```powershell
    git remote -v
    ```
 
 3. **Rename Branch to Main (Optional but Recommended)**
+
    ```powershell
    git branch -M main
    ```
 
 4. **Push Code to GitHub**
    - First time push (will ask for authentication):
+
    ```powershell
    git push -u origin main
    ```
-   
+
    - You may need to authenticate:
      - If using HTTPS: Enter your GitHub username and personal access token
      - If using SSH: Make sure SSH keys are configured
@@ -98,11 +104,13 @@ If you're getting authentication errors:
 Once pushed, you can share your repository URL with reviewers:
 
 **Your Repository URL**:
+
 ```
 https://github.com/YOUR_USERNAME/EventEase
 ```
 
 **Direct Links for Review**:
+
 - **Main Code**: https://github.com/YOUR_USERNAME/EventEase/tree/main
 - **Components**: https://github.com/YOUR_USERNAME/EventEase/tree/main/Components
 - **Pages**: https://github.com/YOUR_USERNAME/EventEase/tree/main/Pages
@@ -112,23 +120,30 @@ https://github.com/YOUR_USERNAME/EventEase
 ## Troubleshooting
 
 ### Issue: "Permission denied (publickey)"
+
 **Solution**: Set up SSH keys or use HTTPS with personal access token
 
 ### Issue: "fatal: remote origin already exists"
+
 **Solution**: Remove existing remote first
+
 ```powershell
 git remote remove origin
 ```
 
 ### Issue: "fatal: Not a git repository"
+
 **Solution**: Ensure you're in the correct directory
+
 ```powershell
 cd "C:\Users\User\Desktop\BlazorSetup Project"
 git status
 ```
 
 ### Issue: Files not pushing
+
 **Solution**: Check git status and add files again
+
 ```powershell
 git status
 git add .
@@ -157,35 +172,41 @@ When submitting for peer grading:
 Your repository should demonstrate:
 
 ✅ **GitHub Repository Created** (5 pts)
+
 - Public repository visible to reviewers
 - All project files committed
 - Proper .gitignore configuration
 
 ✅ **Event Card Component** (5 pts)
+
 - Two-way data binding implementation
 - EventCard.razor component
 - Proper parameter passing
 - Edit functionality
 
 ✅ **Routing Functionality** (5 pts)
+
 - Multiple pages with proper routing
 - Navigation between pages works
 - Route parameters implemented
 - Error handling for invalid routes
 
 ✅ **Performance & Optimization** (5 pts)
+
 - Input validation implemented
 - Error handling for validation failures
 - Efficient data retrieval (LINQ optimization)
 - Smooth performance with events list
 
 ✅ **Advanced Features** (5 pts)
+
 - Registration Form with validation
 - User Session state management
 - Attendance Tracker functionality
 - All integrated and working
 
 ✅ **Copilot Summary** (5 pts)
+
 - COPILOT_SUMMARY.md documentation
 - Clear description of Copilot assistance at each step
 - Evidence of iterative development
@@ -244,6 +265,7 @@ git log --oneline
 
 **Need Help?**
 If you encounter issues, refer to:
+
 1. The troubleshooting section above
 2. GitHub's help documentation
 3. Git documentation

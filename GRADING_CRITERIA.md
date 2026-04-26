@@ -1,6 +1,7 @@
 # EventEase Project - Grading Criteria Checklist
 
 ## Project Information
+
 - **Project Name**: EventEase - Event Management Blazor Application
 - **Developer**: [Your Name]
 - **Development Date**: April 26, 2024
@@ -16,6 +17,7 @@
 **Requirement**: Create a public GitHub repository for the project
 
 **Completion Details**:
+
 - Repository Status: **CREATED** ✓
 - Visibility: **PUBLIC** ✓
 - Repository URL: `https://github.com/YOUR_USERNAME/EventEase`
@@ -23,11 +25,13 @@
 - Commit Message: "Initial commit: Complete EventEase Blazor application with all features"
 
 **Evidence**:
+
 - [.gitignore](/.gitignore) - Properly configured to exclude build files
 - All source files committed to main branch
 - Documentation included (README.md, COPILOT_SUMMARY.md)
 
 **How to Verify**:
+
 1. Navigate to GitHub repository
 2. Check that all files are visible without authentication
 3. Review commit history showing initial commit
@@ -43,6 +47,7 @@
 **Implementation Details**:
 
 **Structure**:
+
 ```csharp
 @using EventEase.Models
 
@@ -59,6 +64,7 @@
 ```
 
 **Two-Way Data Binding**:
+
 - Event Name: `@bind="EditEvent.EventName"`
 - Location: `@bind="EditEvent.Location"`
 - Event Date: `@bind="EditEvent.EventDate"`
@@ -66,6 +72,7 @@
 - Available Seats: `@bind="EditEvent.AvailableSeats"`
 
 **Features Implemented**:
+
 - ✓ Two-way data binding for all event properties
 - ✓ Edit mode toggle functionality
 - ✓ Data validation before saving
@@ -74,11 +81,13 @@
 - ✓ Scoped CSS styling
 - ✓ Component parameters for configuration
 
-**Mock Data**: 
+**Mock Data**:
+
 - 4 pre-populated sample events in [EventService.cs](Services/EventService.cs)
 - Event model at [Models/Event.cs](Models/Event.cs)
 
 **How to Verify**:
+
 1. View [EventCard.razor](Components/EventCard.razor) component
 2. Check two-way binding with `@bind` attributes
 3. Review EventCard usage in [Pages/Index.razor](Pages/Index.razor)
@@ -93,6 +102,7 @@
 **Routing Structure**:
 
 **Routes Implemented**:
+
 1. **Home/Events List**
    - Route: `/`
    - Component: [Pages/Index.razor](Pages/Index.razor)
@@ -124,12 +134,14 @@
    - Event attendance management
 
 **Routing Configuration**:
+
 - Router setup in [App.razor](App.razor)
 - Navigation using `NavigationManager`
 - Layout binding to [Layouts/MainLayout.razor](Layouts/MainLayout.razor)
 - Error handling for invalid routes
 
 **Features**:
+
 - ✓ Seamless page navigation
 - ✓ Route parameters with type conversion
 - ✓ Layout template for consistent UI
@@ -138,6 +150,7 @@
 - ✓ Error page for non-existent routes
 
 **How to Verify**:
+
 1. Review all `.razor` files in Pages folder
 2. Check `@page` directives in each page
 3. Test navigation between pages
@@ -153,6 +166,7 @@
 **Validation Implementation**:
 
 **Input Validation**:
+
 - Location: [Models/Event.cs](Models/Event.cs) - `IsValid()` method
 - Location: [Models/Registration.cs](Models/Registration.cs) - `IsValid()` method + DataAnnotations
 - Email validation using `System.Net.Mail.MailAddress`
@@ -160,6 +174,7 @@
 - Text field length validation (3-100 characters)
 
 **Validation Features**:
+
 ```csharp
 // Event validation
 public bool IsValid() {
@@ -177,6 +192,7 @@ public string? Email { get; set; }
 ```
 
 **Routing Error Handling**:
+
 - Try-catch blocks in component initialization
 - Null reference checking before data access
 - Error page for 404 (non-existent resources)
@@ -184,6 +200,7 @@ public string? Email { get; set; }
 - Graceful navigation fallbacks
 
 **Performance Optimizations**:
+
 - LINQ query optimization (`.FirstOrDefault()` instead of loops)
 - In-memory event caching in EventService
 - Efficient sorting with `.OrderBy()`
@@ -192,6 +209,7 @@ public string? Email { get; set; }
 - Lazy loading of components
 
 **Error Handling Examples**:
+
 ```csharp
 // Routing error handling
 protected override void OnInitialized() {
@@ -211,6 +229,7 @@ if (!registration.IsValid()) {
 ```
 
 **Performance Metrics**:
+
 - ✓ Optimized queries using LINQ
 - ✓ Memory-efficient data structures
 - ✓ Responsive UI with minimal re-renders
@@ -218,6 +237,7 @@ if (!registration.IsValid()) {
 - ✓ Proper disposal patterns
 
 **How to Verify**:
+
 1. Review validation code in Models folder
 2. Check try-catch error handling in Pages
 3. Test form validation with invalid inputs
@@ -231,10 +251,12 @@ if (!registration.IsValid()) {
 **Requirement**: Implement Registration Form with validation, User Session state management, and Attendance Tracker
 
 **Feature 1: Registration Form with Validation**
+
 - Location: [Components/RegistrationForm.razor](Components/RegistrationForm.razor)
 - Uses Blazor's `EditForm` and `DataAnnotationsValidator`
 
 **Form Fields**:
+
 ```csharp
 [Required(ErrorMessage = "Full Name is required")]
 [StringLength(100, MinimumLength = 3)]
@@ -253,6 +275,7 @@ public int EventId { get; set; }
 ```
 
 **Validation Features**:
+
 - ✓ Real-time validation feedback
 - ✓ Error message display
 - ✓ Form submission prevention for invalid data
@@ -260,10 +283,12 @@ public int EventId { get; set; }
 - ✓ Reset functionality
 
 **Feature 2: User Session State Management**
+
 - Location: [Services/SessionStateService.cs](Services/SessionStateService.cs)
 - Centralized state management pattern
 
 **Session Capabilities**:
+
 ```csharp
 public class SessionStateService {
     public void LoginUser(string userName, string email)
@@ -276,6 +301,7 @@ public class SessionStateService {
 ```
 
 **Session Features**:
+
 - ✓ User login/logout functionality
 - ✓ Session state persistence
 - ✓ Event registration tracking
@@ -284,10 +310,12 @@ public class SessionStateService {
 - ✓ Protected route access
 
 **Feature 3: Attendance Tracker**
+
 - Location: [Components/AttendanceTracker.razor](Components/AttendanceTracker.razor)
 - Location: [Pages/Attendance.razor](Pages/Attendance.razor)
 
 **Attendance Features**:
+
 ```csharp
 - Display registration list for selected event
 - Toggle attendance status for each registrant
@@ -298,20 +326,23 @@ public class SessionStateService {
 ```
 
 **Statistics Calculated**:
+
 - Total registrations
 - Total attended
 - Total no-shows
 - Attendance percentage
 
 **Component Usage**:
+
 ```csharp
-<AttendanceTracker 
-    Attendees="CurrentAttendees" 
+<AttendanceTracker
+    Attendees="CurrentAttendees"
     SelectedEventName="@SelectedEvent.EventName"
     OnAttendanceToggled="HandleAttendanceToggled" />
 ```
 
 **Integration**:
+
 - ✓ Components integrated in main application
 - ✓ Form linked to registration page
 - ✓ Session used across multiple pages
@@ -319,6 +350,7 @@ public class SessionStateService {
 - ✓ All features working together seamlessly
 
 **How to Verify**:
+
 1. Review [Components/RegistrationForm.razor](Components/RegistrationForm.razor)
 2. Test form validation with invalid data
 3. Review [Services/SessionStateService.cs](Services/SessionStateService.cs)
@@ -333,12 +365,14 @@ public class SessionStateService {
 **Requirement**: Include brief summary of how Copilot assisted in each step of development
 
 **Documentation**:
+
 - Primary Document: [COPILOT_SUMMARY.md](COPILOT_SUMMARY.md)
 - Secondary Reference: [README.md](README.md) - "Development Process with Microsoft Copilot" section
 
 **Content Coverage**:
 
 **Activity 1 Assistance**:
+
 - Component scaffolding and structure
 - Two-way binding implementation
 - Data model generation
@@ -346,6 +380,7 @@ public class SessionStateService {
 - Project structure organization
 
 **Activity 2 Assistance**:
+
 - Bug identification and fixes
 - Validation implementation
 - Error handling patterns
@@ -353,6 +388,7 @@ public class SessionStateService {
 - Code quality improvements
 
 **Activity 3 Assistance**:
+
 - State management pattern design
 - Form validation with DataAnnotations
 - Attendance tracker UI/UX
@@ -360,6 +396,7 @@ public class SessionStateService {
 - Advanced feature integration
 
 **Summary Statistics**:
+
 - Total lines of code generated: ~2500+
 - Components created: 7
 - Pages developed: 6
@@ -368,6 +405,7 @@ public class SessionStateService {
 - Development time saved: ~40-50%
 
 **Key Contributions Documented**:
+
 - ✓ Copilot's role in each activity
 - ✓ Specific code examples showing Copilot assistance
 - ✓ Problems identified and solutions provided
@@ -376,6 +414,7 @@ public class SessionStateService {
 - ✓ Development workflow with Copilot
 
 **How to Verify**:
+
 1. Read [COPILOT_SUMMARY.md](COPILOT_SUMMARY.md) for complete details
 2. Review specific code examples mentioned
 3. Check "Development Process" section in [README.md](README.md)
@@ -388,21 +427,25 @@ public class SessionStateService {
 ### Files Committed to Repository
 
 **Configuration Files** (2):
+
 - ✓ `.gitignore` - Excludes build artifacts
 - ✓ `EventEase.csproj` - Project configuration
 
 **Documentation** (4):
+
 - ✓ `README.md` - Complete project documentation
 - ✓ `COPILOT_SUMMARY.md` - Copilot assistance details
 - ✓ `GITHUB_SETUP_GUIDE.md` - GitHub setup instructions
 - ✓ `GRADING_CRITERIA.md` - This checklist
 
 **Components** (3):
+
 - ✓ `Components/EventCard.razor` - Event display with binding
 - ✓ `Components/RegistrationForm.razor` - Registration with validation
 - ✓ `Components/AttendanceTracker.razor` - Attendance tracking
 
 **Pages** (6):
+
 - ✓ `Pages/Index.razor` - Home/events list
 - ✓ `Pages/Login.razor` - User authentication
 - ✓ `Pages/Registration.razor` - Event registration
@@ -411,22 +454,27 @@ public class SessionStateService {
 - ✓ `Pages/Attendance.razor` - Attendance management
 
 **Layouts** (1):
+
 - ✓ `Layouts/MainLayout.razor` - Application layout
 
 **Models** (3):
+
 - ✓ `Models/Event.cs` - Event model with validation
 - ✓ `Models/Registration.cs` - Registration model with annotations
 - ✓ `Models/UserSession.cs` - Session state model
 
 **Services** (2):
+
 - ✓ `Services/EventService.cs` - Event management
 - ✓ `Services/SessionStateService.cs` - Session management
 
 **Root Components** (2):
+
 - ✓ `App.razor` - Root component with routing
 - ✓ `Program.cs` - Application entry point
 
 **Web Resources** (2):
+
 - ✓ `wwwroot/index.html` - HTML entry page
 - ✓ `wwwroot/css/app.css` - Global styles
 
@@ -437,6 +485,7 @@ public class SessionStateService {
 ## Quality Checklist
 
 ### Code Quality
+
 - ✓ Professional component architecture
 - ✓ Proper separation of concerns
 - ✓ SOLID principles followed
@@ -446,6 +495,7 @@ public class SessionStateService {
 - ✓ Responsive design implemented
 
 ### Features
+
 - ✓ Event browsing functionality
 - ✓ Event registration system
 - ✓ User session management
@@ -455,6 +505,7 @@ public class SessionStateService {
 - ✓ Responsive UI
 
 ### Documentation
+
 - ✓ README with full project overview
 - ✓ COPILOT_SUMMARY with assistance details
 - ✓ GitHub setup guide included
@@ -463,6 +514,7 @@ public class SessionStateService {
 - ✓ Service documentation
 
 ### Testing Considerations
+
 - ✓ All pages have error handling
 - ✓ Validation tested for edge cases
 - ✓ Routing handles invalid routes
@@ -476,18 +528,21 @@ public class SessionStateService {
 Before submitting for grading:
 
 **Repository Setup**:
+
 - [ ] GitHub repository created (public)
 - [ ] All files committed
 - [ ] Repository URL is accessible
 - [ ] No sensitive information committed
 
 **Documentation**:
+
 - [ ] README.md is complete
 - [ ] COPILOT_SUMMARY.md is comprehensive
 - [ ] GITHUB_SETUP_GUIDE.md is included
 - [ ] All requirements documented
 
 **Functionality**:
+
 - [ ] Application runs without errors
 - [ ] All pages are accessible
 - [ ] Validation works correctly
@@ -496,6 +551,7 @@ Before submitting for grading:
 - [ ] Attendance tracking works
 
 **Code Quality**:
+
 - [ ] Code is well-organized
 - [ ] Proper error handling
 - [ ] Professional styling
@@ -503,6 +559,7 @@ Before submitting for grading:
 - [ ] Comments where needed
 
 **Final Steps**:
+
 1. Push all changes to GitHub
 2. Verify repository is public
 3. Copy repository URL
@@ -513,15 +570,15 @@ Before submitting for grading:
 
 ## Total Points Summary
 
-| Criteria | Points | Status |
-|----------|--------|--------|
-| GitHub Repository | 5 | ✅ Complete |
-| Event Card Component | 5 | ✅ Complete |
-| Routing Functionality | 5 | ✅ Complete |
-| Performance & Optimization | 5 | ✅ Complete |
-| Advanced Features | 5 | ✅ Complete |
-| Copilot Summary | 5 | ✅ Complete |
-| **TOTAL** | **30** | **✅ COMPLETE** |
+| Criteria                   | Points | Status          |
+| -------------------------- | ------ | --------------- |
+| GitHub Repository          | 5      | ✅ Complete     |
+| Event Card Component       | 5      | ✅ Complete     |
+| Routing Functionality      | 5      | ✅ Complete     |
+| Performance & Optimization | 5      | ✅ Complete     |
+| Advanced Features          | 5      | ✅ Complete     |
+| Copilot Summary            | 5      | ✅ Complete     |
+| **TOTAL**                  | **30** | **✅ COMPLETE** |
 
 ---
 
@@ -552,4 +609,4 @@ Before submitting for grading:
 
 ---
 
-*This project demonstrates proficiency in Blazor WebAssembly development, AI-assisted coding with Microsoft Copilot, and professional software engineering practices.*
+_This project demonstrates proficiency in Blazor WebAssembly development, AI-assisted coding with Microsoft Copilot, and professional software engineering practices._
