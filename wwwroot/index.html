@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>EventEase - Event Management Application</title>
+    <base href="/" />
+    <link href="css/app.css" rel="stylesheet" />
+    <link href="EventEase.styles.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div id="app">
+        <div style="text-align: center; padding: 40px;">
+            <h1>Loading EventEase...</h1>
+            <p>Please wait while the application loads.</p>
+        </div>
+    </div>
+
+    <div id="blazor-error-ui">
+        An unhandled error has occurred.
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+
+    <script src="_framework/blazor.web.js"></script>
+    <script>
+        // Error handling
+        document.getElementById('blazor-error-ui').style.display = 'none';
+
+        // Show error UI when Blazor encounters an error
+        window.addEventListener('load', function () {
+            var errorUi = document.getElementById('blazor-error-ui');
+            if (errorUi) {
+                document.getElementById('blazor-error-ui').addEventListener('click', function (event) {
+                    if (event.target.classList.contains('dismiss')) {
+                        this.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

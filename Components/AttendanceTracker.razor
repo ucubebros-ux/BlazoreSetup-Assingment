@@ -1,0 +1,224 @@
+@using EventEase.Models
+
+<div class="attendance-tracker">
+    <h3>Attendance Tracker</h3>
+    
+    @if (string.IsNullOrEmpty(SelectedEventName) || Attendees == null || Attendees.Count == 0)
+    {
+        <div class="no-data">
+            <p>No attendance data available. Select an event or register attendees.</p>
+        </div>
+    }
+    else
+    {
+        <div class="event-info">
+            <h4>@SelectedEventName</h4>
+            <p>Total Registrations: <strong>@Attendees.Count</strong> | Attended: <strong>@Attendees.Count(a => a.IsAttended)</strong> | No-show: <strong>@Attendees.Count(a => !a.IsAttended)</strong></p>
+        </div>
+        
+        <div class="attendance-list">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Registration Date</th>
+                        <th>Attended</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var attendee in Attendees)
+                    {
+                        <tr class="@(attendee.IsAttended ? "attended" : "no-show")">
+                            <td>@attendee.FullName</td>
+                            <td>@attendee.Email</td>
+                            <td>@attendee.PhoneNumber</td>
+                            <td>@attendee.RegistrationDate.ToString("MMM dd, yyyy")</td>
+                            <td>
+                                <span class="@(attendee.IsAttended ? "badge-success" : "badge-danger")">
+                                    @(attendee.IsAttended ? "Yes" : "No")
+                                </span>
+                            </td>
+                            <td>
+                                <button class="btn btn-sm btn-toggle" @onclick="() => ToggleAttendance(attendee)">
+                                    @(attendee.IsAttended ? "Mark No-show" : "Mark Attended")
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="attendance-stats">
+            <div class="stat">
+                <label>Attendance Rate:</label>
+                <span>@GetAttendancePercentage()%</span>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .attendance-tracker {
+        padding: 20px;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        margin: 20px 0;
+    }
+    
+    .attendance-tracker h3 {
+        margin-top: 0;
+        color: #333;
+    }
+    
+    .no-data {
+        text-align: center;
+        padding: 40px 20px;
+        color: #999;
+    }
+    
+    .event-info {
+        background-color: white;
+        padding: 15px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        border-left: 4px solid #007bff;
+    }
+    
+    .event-info h4 {
+        margin: 0 0 10px 0;
+        color: #333;
+    }
+    
+    .attendance-list {
+        overflow-x: auto;
+        background-color: white;
+        border-radius: 4px;
+        border: 1px solid #ddd;
+    }
+    
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 0;
+    }
+    
+    .table thead {
+        background-color: #f0f0f0;
+        border-bottom: 2px solid #ddd;
+    }
+    
+    .table th {
+        padding: 12px;
+        text-align: left;
+        font-weight: 600;
+        color: #333;
+    }
+    
+    .table td {
+        padding: 12px;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .table tbody tr:hover {
+        background-color: #f5f5f5;
+    }
+    
+    .table tbody tr.attended {
+        background-color: #e8f5e9;
+    }
+    
+    .table tbody tr.no-show {
+        background-color: #ffebee;
+    }
+    
+    .badge-success {
+        background-color: #28a745;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+    }
+    
+    .badge-danger {
+        background-color: #dc3545;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+    }
+    
+    .btn-sm {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    .btn-toggle {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    
+    .btn-toggle:hover {
+        background-color: #0056b3;
+    }
+    
+    .attendance-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-top: 15px;
+    }
+    
+    .stat {
+        background-color: white;
+        padding: 15px;
+        border-radius: 4px;
+        border: 1px solid #ddd;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .stat label {
+        font-weight: 600;
+        color: #555;
+    }
+    
+    .stat span {
+        font-size: 24px;
+        font-weight: bold;
+        color: #007bff;
+    }
+</style>
+
+@code {
+    [Parameter]
+    public List<Registration>? Attendees { get; set; } = new();
+
+    [Parameter]
+    public string? SelectedEventName { get; set; }
+
+    [Parameter]
+    public EventCallback<Registration> OnAttendanceToggled { get; set; }
+
+    private async Task ToggleAttendance(Registration attendee)
+    {
+        attendee.IsAttended = !attendee.IsAttended;
+        await OnAttendanceToggled.InvokeAsync(attendee);
+    }
+
+    private int GetAttendancePercentage()
+    {
+        if (Attendees == null || Attendees.Count == 0)
+            return 0;
+
+        int attended = Attendees.Count(a => a.IsAttended);
+        return (int)((attended * 100) / Attendees.Count);
+    }
+}

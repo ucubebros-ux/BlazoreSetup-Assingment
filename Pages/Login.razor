@@ -1,0 +1,187 @@
+@page "/login"
+@inject SessionStateService SessionState
+@inject NavigationManager Navigation
+
+<div class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <h2>Login / Register</h2>
+            
+            @if (!string.IsNullOrEmpty(ErrorMessage))
+            {
+                <div class="alert alert-danger">@ErrorMessage</div>
+            }
+            
+            @if (LoginSuccessful)
+            {
+                <div class="alert alert-success">Login successful! Redirecting...</div>
+            }
+            else
+            {
+                <form @onsubmit="HandleLogin">
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input id="username" type="text" class="form-control" @bind="UserName" placeholder="Enter username" required />
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input id="email" type="email" class="form-control" @bind="Email" placeholder="Enter email" required />
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+                
+                <p class="back-link">
+                    <a href="/">← Back to Events</a>
+                </p>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .login-page {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .login-container {
+        width: 100%;
+        max-width: 400px;
+        padding: 20px;
+    }
+    
+    .login-box {
+        background-color: white;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    .login-box h2 {
+        margin-top: 0;
+        text-align: center;
+        color: #333;
+    }
+    
+    .form-group {
+        margin-bottom: 15px;
+    }
+    
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+        color: #555;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0,123,255,0.5);
+    }
+    
+    .alert {
+        padding: 12px 15px;
+        border-radius: 4px;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+    
+    .alert-danger {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+    }
+    
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+    }
+    
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 500;
+    }
+    
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+    
+    .btn-block {
+        width: 100%;
+    }
+    
+    .back-link {
+        text-align: center;
+        margin-top: 20px;
+        margin-bottom: 0;
+    }
+    
+    .back-link a {
+        color: #007bff;
+        text-decoration: none;
+    }
+    
+    .back-link a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+@code {
+    private string UserName { get; set; } = string.Empty;
+    private string Email { get; set; } = string.Empty;
+    private string? ErrorMessage { get; set; }
+    private bool LoginSuccessful { get; set; } = false;
+
+    private async Task HandleLogin()
+    {
+        ErrorMessage = null;
+
+        if (string.IsNullOrWhiteSpace(UserName) || string.IsNullOrWhiteSpace(Email))
+        {
+            ErrorMessage = "Please fill in all fields.";
+            return;
+        }
+
+        // Basic email validation
+        if (!Email.Contains("@") || !Email.Contains("."))
+        {
+            ErrorMessage = "Please enter a valid email.";
+            return;
+        }
+
+        try
+        {
+            SessionState.LoginUser(UserName, Email);
+            LoginSuccessful = true;
+            
+            await Task.Delay(1500);
+            Navigation.NavigateTo("/");
+        }
+        catch (Exception ex)
+        {
+            ErrorMessage = $"Login failed: {ex.Message}";
+        }
+    }
+}

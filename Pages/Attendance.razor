@@ -1,0 +1,187 @@
+@page "/attendance"
+@inject EventService EventService
+@inject SessionStateService SessionState
+@inject NavigationManager Navigation
+
+<div class="attendance-page">
+    <div class="page-header">
+        <h1>Attendance Tracker</h1>
+        <button class="btn btn-back" @onclick="GoBack">← Back</button>
+    </div>
+    
+    @if (!SessionState.GetCurrentSession().IsActive)
+    {
+        <div class="login-required">
+            <p>You must be logged in to view attendance.</p>
+            <button class="btn btn-primary" @onclick="() => Navigation.NavigateTo(\"/login\")">Go to Login</button>
+        </div>
+    }
+    else
+    {
+        <div class="attendance-container">
+            <div class="event-selector">
+                <label for="eventSelect">Select Event:</label>
+                <select id="eventSelect" class="form-control" @onchange="OnEventSelected">
+                    <option value="">-- Choose an Event --</option>
+                    @foreach (var evt in AllEvents)
+                    {
+                        <option value="@evt.EventId">@evt.EventName</option>
+                    }
+                </select>
+            </div>
+            
+            @if (SelectedEvent != null)
+            {
+                <div class="attendance-content">
+                    <AttendanceTracker 
+                        Attendees="CurrentAttendees" 
+                        SelectedEventName="@SelectedEvent.EventName"
+                        OnAttendanceToggled="HandleAttendanceToggled" />
+                </div>
+            }
+            else
+            {
+                <div class="no-selection">
+                    <p>Please select an event to view attendance data.</p>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .attendance-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        border-bottom: 2px solid #007bff;
+        padding-bottom: 15px;
+    }
+    
+    .page-header h1 {
+        margin: 0;
+    }
+    
+    .btn-back {
+        background-color: #6c757d;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    
+    .btn-back:hover {
+        background-color: #5a6268;
+    }
+    
+    .login-required {
+        text-align: center;
+        padding: 40px;
+        background-color: #fff3cd;
+        border: 1px solid #ffc107;
+        border-radius: 8px;
+    }
+    
+    .login-required p {
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+    
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 30px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+    
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+    
+    .attendance-container {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .event-selector {
+        margin-bottom: 30px;
+    }
+    
+    .event-selector label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: #333;
+    }
+    
+    .form-control {
+        width: 100%;
+        max-width: 400px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0,123,255,0.5);
+    }
+    
+    .attendance-content {
+        margin-top: 20px;
+    }
+    
+    .no-selection {
+        text-align: center;
+        padding: 40px 20px;
+        background-color: #f9f9f9;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        color: #666;
+    }
+</style>
+
+@code {
+    private List<Event> AllEvents { get; set; } = new();
+    private Event? SelectedEvent { get; set; }
+    private List<Registration> CurrentAttendees { get; set; } = new();
+
+    protected override void OnInitialized()
+    {
+        AllEvents = EventService.GetAllEvents();
+    }
+
+    private void OnEventSelected(ChangeEventArgs e)
+    {
+        if (e.Value != null && int.TryParse(e.Value.ToString(), out int eventId))
+        {
+            SelectedEvent = EventService.GetEventById(eventId);
+            CurrentAttendees = EventService.GetEventAttendees(eventId);
+        }
+    }
+
+    private void HandleAttendanceToggled(Registration registration)
+    {
+        EventService.MarkAttendance(registration.RegistrationId);
+    }
+
+    private void GoBack()
+    {
+        Navigation.NavigateTo("/");
+    }
+}

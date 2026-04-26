@@ -1,0 +1,239 @@
+@page "/"
+@inject EventService EventService
+@inject SessionStateService SessionState
+@inject NavigationManager Navigation
+
+<div class="home-page">
+    <div class="header">
+        <h1>Welcome to EventEase</h1>
+        <p>Discover and register for amazing events</p>
+    </div>
+    
+    <div class="user-section">
+        @if (SessionState.GetCurrentSession().IsActive)
+        {
+            <div class="user-info">
+                <p>Welcome, <strong>@SessionState.GetCurrentSession().UserName</strong></p>
+                <button class="btn btn-logout" @onclick="LogoutUser">Logout</button>
+            </div>
+        }
+        else
+        {
+            <button class="btn btn-login" @onclick="() => Navigation.NavigateTo(\"/login\")">Login / Register</button>
+        }
+    </div>
+    
+    <div class="content">
+        <div class="sidebar">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="/">All Events</a></li>
+                <li><a href="/registration">Register for Event</a></li>
+                @if (SessionState.GetCurrentSession().IsActive)
+                {
+                    <li><a href="/my-registrations">My Registrations</a></li>
+                    <li><a href="/attendance">Attendance Tracker</a></li>
+                }
+            </ul>
+        </div>
+        
+        <div class="main-content">
+            <h2>Upcoming Events</h2>
+            
+            @if (Events == null || Events.Count == 0)
+            {
+                <div class="no-events">
+                    <p>No events available at the moment.</p>
+                </div>
+            }
+            else
+            {
+                <div class="events-grid">
+                    @foreach (var evt in Events)
+                    {
+                        <EventCard Event="evt" 
+                                  OnRegister="(eventId) => RegisterForEvent(eventId)"
+                                  CanEdit="false" />
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .home-page {
+        min-height: 100vh;
+        background-color: #f5f5f5;
+    }
+    
+    .header {
+        background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+        color: white;
+        padding: 40px 20px;
+        text-align: center;
+    }
+    
+    .header h1 {
+        margin: 0 0 10px 0;
+        font-size: 40px;
+    }
+    
+    .header p {
+        margin: 0;
+        font-size: 18px;
+        opacity: 0.9;
+    }
+    
+    .user-section {
+        padding: 15px 20px;
+        background-color: white;
+        border-bottom: 1px solid #ddd;
+    }
+    
+    .user-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    
+    .user-info p {
+        margin: 0;
+    }
+    
+    .btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        text-decoration: none;
+    }
+    
+    .btn-login {
+        background-color: #007bff;
+        color: white;
+    }
+    
+    .btn-logout {
+        background-color: #dc3545;
+        color: white;
+    }
+    
+    .btn:hover {
+        opacity: 0.9;
+    }
+    
+    .content {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 20px;
+        max-width: 1200px;
+        margin: 20px auto;
+        padding: 0 20px;
+    }
+    
+    .sidebar {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        height: fit-content;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .sidebar h3 {
+        margin-top: 0;
+        color: #333;
+    }
+    
+    .sidebar ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    .sidebar li {
+        margin-bottom: 10px;
+    }
+    
+    .sidebar a {
+        color: #007bff;
+        text-decoration: none;
+        display: block;
+        padding: 8px 12px;
+        border-radius: 4px;
+    }
+    
+    .sidebar a:hover {
+        background-color: #f0f0f0;
+        color: #0056b3;
+    }
+    
+    .main-content {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .main-content h2 {
+        margin-top: 0;
+        color: #333;
+    }
+    
+    .no-events {
+        text-align: center;
+        padding: 40px 20px;
+        color: #999;
+    }
+    
+    .events-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+    
+    @media (max-width: 768px) {
+        .content {
+            grid-template-columns: 1fr;
+        }
+        
+        .sidebar {
+            order: 2;
+        }
+        
+        .main-content {
+            order: 1;
+        }
+    }
+</style>
+
+@code {
+    private List<Event> Events { get; set; } = new();
+
+    protected override void OnInitialized()
+    {
+        Events = EventService.GetAllEvents();
+    }
+
+    private void RegisterForEvent(int eventId)
+    {
+        var session = SessionState.GetCurrentSession();
+        if (!session.IsActive)
+        {
+            Navigation.NavigateTo("/login");
+            return;
+        }
+
+        SessionState.RegisterForEvent(eventId);
+        Navigation.NavigateTo("/registration");
+    }
+
+    private void LogoutUser()
+    {
+        SessionState.LogoutUser();
+        Navigation.NavigateTo("/");
+    }
+}

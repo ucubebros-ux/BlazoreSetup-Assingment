@@ -1,0 +1,182 @@
+@using EventEase.Models
+
+<div class="event-card">
+    <div class="card-header">
+        <h3>@Event?.EventName</h3>
+    </div>
+    
+    <div class="card-body">
+        <p><strong>Date:</strong> @Event?.EventDate.ToString("MMM dd, yyyy @ h:mm tt")</p>
+        <p><strong>Location:</strong> @Event?.Location</p>
+        <p><strong>Description:</strong> @Event?.Description</p>
+        <p><strong>Price:</strong> $@Event?.TicketPrice.ToString("F2")</p>
+        <p><strong>Available Seats:</strong> @Event?.AvailableSeats</p>
+        
+        @if (ShowEditMode)
+        {
+            <div class="edit-section">
+                <input type="text" @bind="EditEvent.EventName" placeholder="Event Name" class="form-control mt-2" />
+                <input type="text" @bind="EditEvent.Location" placeholder="Location" class="form-control mt-2" />
+                <textarea @bind="EditEvent.Description" placeholder="Description" class="form-control mt-2"></textarea>
+                <input type="number" @bind="EditEvent.TicketPrice" placeholder="Price" class="form-control mt-2" step="0.01" />
+                <input type="number" @bind="EditEvent.AvailableSeats" placeholder="Available Seats" class="form-control mt-2" />
+            </div>
+        }
+    </div>
+    
+    <div class="card-footer">
+        <button class="btn btn-primary" @onclick="RegisterClick">Register</button>
+        @if (CanEdit)
+        {
+            <button class="btn btn-secondary" @onclick="ToggleEditMode">
+                @(ShowEditMode ? "Cancel" : "Edit")
+            </button>
+            @if (ShowEditMode)
+            {
+                <button class="btn btn-success" @onclick="SaveChanges">Save</button>
+            }
+        }
+    </div>
+</div>
+
+<style>
+    .event-card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        margin: 10px 0;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+    }
+    
+    .event-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+    
+    .card-header {
+        background-color: #007bff;
+        color: white;
+        padding: 15px;
+        border-radius: 8px 8px 0 0;
+    }
+    
+    .card-header h3 {
+        margin: 0;
+    }
+    
+    .card-body {
+        padding: 15px;
+    }
+    
+    .card-body p {
+        margin: 8px 0;
+    }
+    
+    .card-footer {
+        padding: 15px;
+        background-color: #f8f9fa;
+        border-top: 1px solid #ddd;
+        display: flex;
+        gap: 10px;
+    }
+    
+    .btn {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+    
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+    }
+    
+    .btn-secondary {
+        background-color: #6c757d;
+        color: white;
+    }
+    
+    .btn-success {
+        background-color: #28a745;
+        color: white;
+    }
+    
+    .btn:hover {
+        opacity: 0.9;
+    }
+    
+    .edit-section {
+        background-color: #f0f0f0;
+        padding: 10px;
+        border-radius: 4px;
+        margin-top: 10px;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 8px;
+        margin: 5px 0;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        font-size: 14px;
+    }
+</style>
+
+@code {
+    [Parameter]
+    public Event? Event { get; set; }
+
+    [Parameter]
+    public EventCallback<int> OnRegister { get; set; }
+
+    [Parameter]
+    public EventCallback<Event> OnEventUpdated { get; set; }
+
+    [Parameter]
+    public bool CanEdit { get; set; } = false;
+
+    private bool ShowEditMode { get; set; } = false;
+    private Event EditEvent { get; set; } = new();
+
+    protected override void OnInitialized()
+    {
+        if (Event != null)
+        {
+            EditEvent = new Event
+            {
+                EventId = Event.EventId,
+                EventName = Event.EventName,
+                Location = Event.Location,
+                Description = Event.Description,
+                TicketPrice = Event.TicketPrice,
+                AvailableSeats = Event.AvailableSeats,
+                EventDate = Event.EventDate
+            };
+        }
+    }
+
+    private async Task RegisterClick()
+    {
+        if (Event != null)
+        {
+            await OnRegister.InvokeAsync(Event.EventId);
+        }
+    }
+
+    private void ToggleEditMode()
+    {
+        ShowEditMode = !ShowEditMode;
+    }
+
+    private async Task SaveChanges()
+    {
+        if (EditEvent.IsValid())
+        {
+            Event = EditEvent;
+            ShowEditMode = false;
+            await OnEventUpdated.InvokeAsync(Event);
+        }
+    }
+}

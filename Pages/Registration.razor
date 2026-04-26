@@ -1,0 +1,109 @@
+@page "/registration"
+@inject EventService EventService
+@inject SessionStateService SessionState
+@inject NavigationManager Navigation
+
+<div class="registration-page">
+    <div class="registration-header">
+        <h1>Event Registration</h1>
+        <button class="btn btn-back" @onclick="GoBack">← Back</button>
+    </div>
+    
+    @if (!SessionState.GetCurrentSession().IsActive)
+    {
+        <div class="login-required">
+            <p>You must be logged in to register for an event.</p>
+            <button class="btn btn-primary" @onclick="() => Navigation.NavigateTo(\"/login\")">Go to Login</button>
+        </div>
+    }
+    else
+    {
+        <RegistrationForm AvailableEvents="Events" 
+                         OnRegistrationSubmitted="HandleRegistration" />
+    }
+</div>
+
+<style>
+    .registration-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    .registration-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        border-bottom: 2px solid #007bff;
+        padding-bottom: 15px;
+    }
+    
+    .registration-header h1 {
+        margin: 0;
+    }
+    
+    .btn-back {
+        background-color: #6c757d;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    
+    .btn-back:hover {
+        background-color: #5a6268;
+    }
+    
+    .login-required {
+        text-align: center;
+        padding: 40px;
+        background-color: #fff3cd;
+        border: 1px solid #ffc107;
+        border-radius: 8px;
+    }
+    
+    .login-required p {
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+    
+    .btn-primary {
+        background-color: #007bff;
+        color: white;
+        padding: 10px 30px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+    
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+@code {
+    private List<Event> Events { get; set; } = new();
+
+    protected override void OnInitialized()
+    {
+        Events = EventService.GetAllEvents();
+    }
+
+    private void HandleRegistration(Registration registration)
+    {
+        if (EventService.RegisterForEvent(registration))
+        {
+            var session = SessionState.GetCurrentSession();
+            SessionState.RegisterForEvent(registration.EventId);
+            Navigation.NavigateTo("/my-registrations");
+        }
+    }
+
+    private void GoBack()
+    {
+        Navigation.NavigateTo("/");
+    }
+}
